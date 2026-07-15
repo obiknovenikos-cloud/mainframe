@@ -1,0 +1,1592 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MAIN FRAME is an AI video production studio creating cinematic music videos, brand films, restoration work, and launch-ready visual assets.">
+  <title>MAIN FRAME | AI Video Production Studio</title>
+  <style>
+    :root {
+      --bg: #050506;
+      --bg-2: #0c0d0f;
+      --ink: #f7f3ec;
+      --muted: #b7b1a8;
+      --quiet: #716c66;
+      --line: rgba(255, 255, 255, .14);
+      --line-strong: rgba(255, 255, 255, .28);
+      --lime: #b8ff00;
+      --pink: #ff2d9b;
+      --cyan: #58e7ff;
+      --paper: rgba(255, 255, 255, .065);
+      --paper-strong: rgba(255, 255, 255, .105);
+      --max: 1180px;
+      --split: 52%;
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      letter-spacing: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        linear-gradient(180deg, rgba(184, 255, 0, .06), transparent 420px),
+        var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
+      text-rendering: geometricPrecision;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img,
+    video {
+      display: block;
+      max-width: 100%;
+    }
+
+    video {
+      background: #000;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(255, 255, 255, .1);
+      background: rgba(5, 5, 6, .62);
+      backdrop-filter: blur(18px);
+    }
+
+    .header-inner {
+      width: min(var(--max), calc(100% - 40px));
+      height: 72px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 760;
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(184, 255, 0, .24), rgba(255, 45, 155, .18));
+      color: var(--lime);
+      font-weight: 820;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: rgba(247, 243, 236, .72);
+      font-size: .92rem;
+    }
+
+    .main-nav a {
+      transition: color .2s ease;
+    }
+
+    .main-nav a:hover {
+      color: var(--ink);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      background: rgba(255, 255, 255, .045);
+    }
+
+    .lang-btn {
+      width: 40px;
+      height: 30px;
+      border-radius: 999px;
+      color: rgba(247, 243, 236, .62);
+      background: transparent;
+      cursor: pointer;
+      transition: color .2s ease, background .2s ease;
+      font-size: .84rem;
+    }
+
+    .lang-btn.active {
+      color: #050506;
+      background: var(--lime);
+      font-weight: 760;
+    }
+
+    .btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 0 18px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .055);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease, color .2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(184, 255, 0, .62);
+      background: rgba(184, 255, 0, .1);
+    }
+
+    .btn-primary {
+      border-color: transparent;
+      color: #050506;
+      background: linear-gradient(135deg, var(--lime), var(--cyan));
+      font-weight: 760;
+    }
+
+    .btn-primary:hover {
+      color: #050506;
+      background: linear-gradient(135deg, var(--lime), var(--pink));
+    }
+
+    .site-backdrop-video {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .14;
+      filter: saturate(1.15) contrast(1.04) brightness(.52);
+      pointer-events: none;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section {
+      position: relative;
+      padding: 104px 0;
+    }
+
+    .section-inner {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      height: 86svh;
+      min-height: 650px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      isolation: isolate;
+      padding: 120px 0 58px;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: -3;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.08) contrast(1.05) brightness(.78);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(90deg, rgba(5, 5, 6, .88), rgba(5, 5, 6, .48) 48%, rgba(5, 5, 6, .16)),
+        linear-gradient(0deg, rgba(5, 5, 6, .92), rgba(5, 5, 6, .08) 45%, rgba(5, 5, 6, .64));
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(184, 255, 0, .8), rgba(255, 45, 155, .62), transparent);
+    }
+
+    .hero-content {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      color: rgba(247, 243, 236, .76);
+      font-size: .95rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 2px;
+      background: var(--lime);
+      box-shadow: 0 0 24px rgba(184, 255, 0, .56);
+    }
+
+    h1 {
+      max-width: 920px;
+      font-size: 6rem;
+      line-height: .9;
+      font-weight: 860;
+      text-wrap: balance;
+    }
+
+    .hero-copy {
+      max-width: 720px;
+      margin-top: 26px;
+      color: rgba(247, 243, 236, .78);
+      font-size: 1.24rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .signal-strip {
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, rgba(184, 255, 0, .1), rgba(255, 255, 255, .025), rgba(255, 45, 155, .1));
+    }
+
+    .signal-grid {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      border-right: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .signal {
+      min-height: 118px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px;
+      border-right: 1px solid var(--line);
+      background: rgba(5, 5, 6, .34);
+    }
+
+    .signal:last-child {
+      border-right: 0;
+    }
+
+    .signal strong {
+      display: block;
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .signal span {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .section-kicker {
+      color: var(--lime);
+      font-size: .95rem;
+      margin-bottom: 14px;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(260px, .62fr);
+      gap: 56px;
+      align-items: end;
+      margin-bottom: 38px;
+    }
+
+    .section-title {
+      max-width: 820px;
+      font-size: 3.4rem;
+      line-height: .98;
+      font-weight: 820;
+      text-wrap: balance;
+    }
+
+    .section-title,
+    .feature-copy h2,
+    .contact h2 {
+      background: linear-gradient(135deg, var(--lime), var(--pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-lede {
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .reel-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+
+    .reel-card {
+      position: relative;
+      min-height: 286px;
+      grid-column: span 4;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #09090b;
+      cursor: pointer;
+      isolation: isolate;
+    }
+
+    .reel-card.is-wide {
+      grid-column: span 8;
+    }
+
+    .reel-card video {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.05) brightness(.78);
+      transform: scale(1.01);
+    }
+
+    .reel-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(5, 5, 6, .08), rgba(5, 5, 6, .9)),
+        linear-gradient(90deg, rgba(5, 5, 6, .7), rgba(5, 5, 6, .05));
+    }
+
+    .reel-card:hover video {
+      filter: saturate(1.2) brightness(.94);
+    }
+
+    .reel-body {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 22px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .reel-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: rgba(247, 243, 236, .7);
+      font-size: .9rem;
+    }
+
+    .reel-title {
+      max-width: 560px;
+      font-size: 1.75rem;
+      line-height: 1;
+      font-weight: 800;
+    }
+
+    .play-pill {
+      width: max-content;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(184, 255, 0, .42);
+      border-radius: 999px;
+      padding: 0 14px;
+      background: rgba(5, 5, 6, .58);
+      color: var(--lime);
+      font-size: .9rem;
+    }
+
+    /* requested clean video cards */
+    .reel-body {
+      display: none;
+    }
+
+    .reel-card::before {
+      background: linear-gradient(180deg, rgba(5, 5, 6, .03), rgba(5, 5, 6, .26));
+    }
+
+    .services {
+      background: linear-gradient(180deg, #08090b, #050506);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .service-card {
+      min-height: 270px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .025));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .service-card strong {
+      font-size: 1.2rem;
+      line-height: 1.08;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: .98rem;
+    }
+
+    .service-no {
+      color: var(--lime);
+      font-weight: 760;
+    }
+
+    .split-section {
+      display: grid;
+      grid-template-columns: minmax(0, .88fr) minmax(360px, 1.12fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .feature-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #08090b;
+    }
+
+    .feature-media.tall {
+      aspect-ratio: 4 / 5;
+    }
+
+    .feature-media video,
+    .feature-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .feature-copy h2 {
+      font-size: 3.15rem;
+      line-height: 1;
+      font-weight: 820;
+      text-wrap: balance;
+    }
+
+    .feature-copy p {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .proof-list {
+      margin-top: 30px;
+      display: grid;
+      gap: 12px;
+      list-style: none;
+    }
+
+    .proof-list li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: start;
+      color: rgba(247, 243, 236, .84);
+    }
+
+    .proof-list span {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: rgba(184, 255, 0, .14);
+      color: var(--lime);
+      font-weight: 760;
+      font-size: .82rem;
+    }
+
+    .archive {
+      background:
+        linear-gradient(180deg, rgba(184, 255, 0, .075), transparent 32%),
+        #070809;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .archive-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .archive-screen {
+      min-height: 540px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #000;
+      cursor: pointer;
+    }
+
+    .archive-screen img {
+      width: 100%;
+      height: 100%;
+      min-height: 540px;
+      object-fit: cover;
+    }
+
+    .archive-list {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .045);
+      overflow: hidden;
+    }
+
+    .archive-row {
+      min-height: 54px;
+      display: grid;
+      grid-template-columns: 46px 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 0 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, .09);
+      color: rgba(247, 243, 236, .82);
+      cursor: pointer;
+      transition: background .18s ease, color .18s ease;
+    }
+
+    .archive-row:last-child {
+      border-bottom: 0;
+    }
+
+    .archive-row:hover {
+      background: rgba(184, 255, 0, .09);
+      color: var(--ink);
+    }
+
+    .archive-row span {
+      color: var(--lime);
+      font-size: .9rem;
+    }
+
+    .archive-row strong {
+      width: max-content;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: linear-gradient(135deg, var(--lime), var(--pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      font-weight: 820;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      border: 1px solid var(--line);
+      background: var(--line);
+    }
+
+    .process-step {
+      min-height: 280px;
+      padding: 28px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .process-step strong {
+      font-size: 1.26rem;
+      line-height: 1.1;
+    }
+
+    .process-step p {
+      color: var(--muted);
+      font-size: .98rem;
+    }
+
+    .process-step em {
+      color: var(--lime);
+      font-style: normal;
+      font-weight: 760;
+    }
+
+    .compare-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, .72fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .compare {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #111;
+      isolation: isolate;
+    }
+
+    .compare img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .compare .after {
+      width: var(--split);
+      overflow: hidden;
+      position: absolute;
+      inset: 0 auto 0 0;
+      border-right: 2px solid var(--lime);
+    }
+
+    .compare .after img {
+      width: 100%;
+      min-width: 100%;
+    }
+
+    .compare-badge {
+      position: absolute;
+      top: 16px;
+      z-index: 3;
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 999px;
+      padding: 0 12px;
+      background: rgba(5, 5, 6, .66);
+      color: rgba(247, 243, 236, .88);
+      font-size: .86rem;
+    }
+
+    .compare-badge.before {
+      right: 16px;
+    }
+
+    .compare-badge.after-label {
+      left: 16px;
+      color: var(--lime);
+    }
+
+    .compare input {
+      position: absolute;
+      right: 20px;
+      bottom: 18px;
+      left: 20px;
+      z-index: 4;
+      width: calc(100% - 40px);
+      accent-color: var(--lime);
+    }
+
+    .contact {
+      position: relative;
+      min-height: 680px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      border-top: 1px solid var(--line);
+    }
+
+    .contact-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -3;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(.55) saturate(1.12) contrast(1.05);
+    }
+
+    .contact::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(90deg, rgba(5, 5, 6, .92), rgba(5, 5, 6, .44) 62%, rgba(5, 5, 6, .72)),
+        linear-gradient(0deg, rgba(5, 5, 6, .9), transparent 48%);
+    }
+
+    .contact-panel {
+      width: min(760px, calc(100% - 40px));
+      margin-left: max(20px, calc((100vw - var(--max)) / 2));
+    }
+
+    .contact h2 {
+      font-size: 4.5rem;
+      line-height: .94;
+      font-weight: 860;
+      text-wrap: balance;
+    }
+
+    .contact p {
+      max-width: 620px;
+      margin-top: 24px;
+      color: rgba(247, 243, 236, .78);
+      font-size: 1.13rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .footer-note {
+      margin-top: 38px;
+      color: rgba(247, 243, 236, .52);
+      font-size: .92rem;
+    }
+
+    .video-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      background: rgba(0, 0, 0, .86);
+      backdrop-filter: blur(20px);
+    }
+
+    .video-modal.open {
+      display: flex;
+    }
+
+    .modal-frame {
+      width: min(1180px, 100%);
+      display: grid;
+      gap: 12px;
+    }
+
+    .modal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+    }
+
+    .modal-title {
+      color: var(--ink);
+      font-weight: 760;
+    }
+
+    .modal-close {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .06);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .modal-video {
+      width: 100%;
+      max-height: 78vh;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #000;
+    }
+
+    @media (max-width: 1020px) {
+      .main-nav {
+        display: none;
+      }
+
+      h1 {
+        font-size: 4.7rem;
+      }
+
+      .section-title,
+      .feature-copy h2 {
+        font-size: 2.75rem;
+      }
+
+      .section-head,
+      .split-section,
+      .compare-shell,
+      .archive-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .reel-card,
+      .reel-card.is-wide {
+        grid-column: span 6;
+      }
+
+      .signal-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .header-inner {
+        width: min(var(--max), calc(100% - 28px));
+        height: 64px;
+      }
+
+      .header-actions .btn {
+        display: none;
+      }
+
+      .brand {
+        font-size: .95rem;
+      }
+
+      .section,
+      .services {
+        padding: 72px 0;
+      }
+
+      .section-inner,
+      .hero-content,
+      .signal-grid {
+        width: calc(100% - 28px);
+      }
+
+      .hero {
+        min-height: 590px;
+        height: 88svh;
+        padding-top: 96px;
+        padding-bottom: 42px;
+      }
+
+      h1 {
+        font-size: 3.35rem;
+      }
+
+      .hero-copy {
+        font-size: 1.05rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .signal-grid,
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .signal {
+        min-height: 96px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .signal:last-child {
+        border-bottom: 0;
+      }
+
+      .section-head {
+        gap: 18px;
+        margin-bottom: 26px;
+      }
+
+      .section-title,
+      .feature-copy h2 {
+        font-size: 2.18rem;
+      }
+
+      .reel-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .reel-card,
+      .reel-card.is-wide {
+        min-height: 330px;
+        grid-column: auto;
+      }
+
+      .archive-screen,
+      .archive-screen img {
+        min-height: 320px;
+      }
+
+      .contact {
+        min-height: 620px;
+      }
+
+      .contact-panel {
+        margin: 0 auto;
+      }
+
+      .contact h2 {
+        font-size: 2.75rem;
+      }
+
+      .video-modal {
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" aria-label="Primary navigation">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="MAIN FRAME home">
+        <span class="brand-mark">MF</span>
+        <span>MAIN FRAME</span>
+      </a>
+      <nav class="main-nav" aria-label="Site">
+        <a href="#work" data-i18n="navWork">Work</a>
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#process" data-i18n="navProcess">Process</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" aria-label="Language">
+          <button class="lang-btn active" type="button" data-lang="en">EN</button>
+          <button class="lang-btn" type="button" data-lang="ua">UA</button>
+        </div>
+        <a class="btn btn-primary" href="https://t.me/burdik" target="_blank" rel="noopener" data-i18n="headerCta">Start project</a>
+      </div>
+    </div>
+  </header>
+
+  <video class="site-backdrop-video" src="66.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+
+  <main id="top">
+    <section class="hero" aria-label="MAIN FRAME">
+      <video class="hero-media" src="12.mp4" autoplay muted loop playsinline></video>
+      <div class="hero-content">
+        <div class="eyebrow" data-i18n="heroEyebrow">AI video production studio</div>
+        <h1>MAIN FRAME</h1>
+        <p class="hero-copy" data-i18n="heroCopy">Cinematic AI films, music videos, restorations and launch assets built by a director with 15 years in cinema.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" data-open-video="12.mp4" data-title="MAIN FRAME showreel" data-i18n="heroPlay">Play showreel</button>
+          <a class="btn" href="#work" data-i18n="heroWork">View selected work</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="signal-strip" aria-label="Studio signals">
+      <div class="signal-grid">
+        <div class="signal">
+          <strong>15</strong>
+          <span data-i18n="signalOne">years in cinema craft</span>
+        </div>
+        <div class="signal">
+          <strong>AI</strong>
+          <span data-i18n="signalTwo">video, characters and worlds</span>
+        </div>
+        <div class="signal">
+          <strong>4K</strong>
+          <span data-i18n="signalThree">campaign-ready deliverables</span>
+        </div>
+        <div class="signal">
+          <strong>UA</strong>
+          <span data-i18n="signalFour">remote production from Ukraine</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="workKicker">Selected reels</div>
+            <h2 class="section-title" data-i18n="workTitle">AI films with a director's eye, not template motion.</h2>
+          </div>
+          <p class="section-lede" data-i18n="workLede">Every piece is treated like a short film: visual concept, rhythm, sound, grading, format delivery and social cutdowns.</p>
+        </div>
+
+        <div class="reel-grid">
+          <button class="reel-card is-wide" type="button" data-open-video="1.mp4" data-title="CHIKILLA">
+            <video data-src="1.mp4" muted loop playsinline preload="none"></video>
+            <span class="reel-body">
+              <span class="reel-meta"><span>01</span><span data-i18n="caseTypeMusic">Music film</span></span>
+              <span class="reel-title">CHIKILLA</span>
+              <span class="play-pill" data-i18n="playCase">Play case</span>
+            </span>
+          </button>
+
+          <button class="reel-card" type="button" data-open-video="3.mp4" data-title="SONOLEPSYA">
+            <video data-src="3.mp4" muted loop playsinline preload="none"></video>
+            <span class="reel-body">
+              <span class="reel-meta"><span>02</span><span data-i18n="caseTypeWorld">World build</span></span>
+              <span class="reel-title">SONOLEPSYA</span>
+              <span class="play-pill" data-i18n="playCase">Play case</span>
+            </span>
+          </button>
+
+          <button class="reel-card" type="button" data-open-video="7.mp4" data-title="MORKVA">
+            <video data-src="7.mp4" muted loop playsinline preload="none"></video>
+            <span class="reel-body">
+              <span class="reel-meta"><span>03</span><span data-i18n="caseTypeCharacter">Character</span></span>
+              <span class="reel-title">MORKVA</span>
+              <span class="play-pill" data-i18n="playCase">Play case</span>
+            </span>
+          </button>
+
+          <button class="reel-card" type="button" data-open-video="14.mp4" data-title="RENNY">
+            <video data-src="14.mp4" muted loop playsinline preload="none"></video>
+            <span class="reel-body">
+              <span class="reel-meta"><span>04</span><span data-i18n="caseTypeFashion">Fashion</span></span>
+              <span class="reel-title">RENNY</span>
+              <span class="play-pill" data-i18n="playCase">Play case</span>
+            </span>
+          </button>
+
+          <button class="reel-card" type="button" data-open-video="22.mp4" data-title="BOB BASSET">
+            <video data-src="22.mp4" muted loop playsinline preload="none"></video>
+            <span class="reel-body">
+              <span class="reel-meta"><span>05</span><span data-i18n="caseTypeProduct">Product world</span></span>
+              <span class="reel-title">BOB BASSET</span>
+              <span class="play-pill" data-i18n="playCase">Play case</span>
+            </span>
+          </button>
+
+          <button class="reel-card is-wide" type="button" data-open-video="44.mp4" data-title="POSPISHAYTE">
+            <video data-src="44.mp4" muted loop playsinline preload="none"></video>
+            <span class="reel-body">
+              <span class="reel-meta"><span>06</span><span data-i18n="caseTypeCampaign">Campaign film</span></span>
+              <span class="reel-title">POSPISHAYTE</span>
+              <span class="play-pill" data-i18n="playCase">Play case</span>
+            </span>
+          </button>
+
+          <button class="reel-card" type="button" data-open-video="66.mp4" data-title="ART FILM">
+            <video data-src="66.mp4" muted loop playsinline preload="none"></video>
+            <span class="reel-body">
+              <span class="reel-meta"><span>07</span><span data-i18n="caseTypeArt">Art film</span></span>
+              <span class="reel-title">ART FILM</span>
+              <span class="play-pill" data-i18n="playCase">Play case</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="servicesKicker">Production menu</div>
+            <h2 class="section-title" data-i18n="servicesTitle">A compact studio for brands that need impossible visuals fast.</h2>
+          </div>
+          <p class="section-lede" data-i18n="servicesLede">Use MAIN FRAME for the work that needs cinematic judgment, AI experimentation and a finished delivery package.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="service-no">01</span>
+            <div>
+              <strong data-i18n="serviceOneTitle">AI music videos</strong>
+              <p data-i18n="serviceOneText">Concept, visual language, shot system, edit rhythm and final video for artists and labels.</p>
+            </div>
+          </article>
+          <article class="service-card">
+            <span class="service-no">02</span>
+            <div>
+              <strong data-i18n="serviceTwoTitle">Brand launch films</strong>
+              <p data-i18n="serviceTwoText">High-impact product worlds, campaign visuals and social assets for launches and events.</p>
+            </div>
+          </article>
+          <article class="service-card">
+            <span class="service-no">03</span>
+            <div>
+              <strong data-i18n="serviceThreeTitle">Restoration and repair</strong>
+              <p data-i18n="serviceThreeText">Photo and video restoration, color recovery, cleanup and emotionally faithful reconstruction.</p>
+            </div>
+          </article>
+          <article class="service-card">
+            <span class="service-no">04</span>
+            <div>
+              <strong data-i18n="serviceFourTitle">AI asset systems</strong>
+              <p data-i18n="serviceFourText">Reusable prompts, style frames, character routes and delivery packs for repeat content.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-inner split-section">
+        <div class="feature-copy">
+          <div class="section-kicker" data-i18n="directorKicker">Director-led AI</div>
+          <h2 data-i18n="directorTitle">The AI stack is only useful when the taste is already there.</h2>
+          <p data-i18n="directorText">MAIN FRAME combines cinema background with fast AI iteration, so the result feels authored: controlled mood, readable story, strong frames and deliverables that hold up on large screens.</p>
+          <ul class="proof-list">
+            <li><span>1</span><div data-i18n="directorProofOne">Creative direction before generation.</div></li>
+            <li><span>2</span><div data-i18n="directorProofTwo">Shot selection, edit, grade and delivery in one flow.</div></li>
+            <li><span>3</span><div data-i18n="directorProofThree">Built for reels, YouTube, TikTok, installations and pitch decks.</div></li>
+          </ul>
+        </div>
+        <button class="feature-media tall" type="button" data-open-video="Burdik.mp4" data-title="MAIN FRAME director portrait" aria-label="Play director portrait">
+          <video data-src="Burdik.mp4" muted loop playsinline preload="none"></video>
+        </button>
+      </div>
+    </section>
+
+    <section class="section archive" id="archive">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="archiveKicker">TVMF archive</div>
+            <h2 class="section-title" data-i18n="archiveTitle">A film-wall interface for the work behind the frame.</h2>
+          </div>
+          <p class="section-lede" data-i18n="archiveLede">The archive becomes a premium proof surface: one strong visual anchor, a curated list and direct paths into the videos.</p>
+        </div>
+        <div class="archive-grid">
+          <button class="archive-screen" type="button" data-open-video="12.mp4" data-title="MAIN FRAME TV">
+            <img src="TVMF-optimized.jpg" alt="MAIN FRAME TV archive" loading="lazy" decoding="async">
+          </button>
+          <div class="archive-list" id="archiveList" aria-label="Film archive"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="processKicker">How projects move</div>
+            <h2 class="section-title" data-i18n="processTitle">Clear creative stages, no vague AI lottery.</h2>
+          </div>
+          <p class="section-lede" data-i18n="processLede">The workflow is built to keep the work premium: fewer random outputs, better decisions, cleaner final files.</p>
+        </div>
+        <div class="process-grid">
+          <article class="process-step">
+            <em>01</em>
+            <div>
+              <strong data-i18n="processOneTitle">Direction</strong>
+              <p data-i18n="processOneText">We lock the audience, mood, visual references, format list and first-frame promise.</p>
+            </div>
+          </article>
+          <article class="process-step">
+            <em>02</em>
+            <div>
+              <strong data-i18n="processTwoTitle">Frames</strong>
+              <p data-i18n="processTwoText">We build style frames, characters and shot routes before cutting the film.</p>
+            </div>
+          </article>
+          <article class="process-step">
+            <em>03</em>
+            <div>
+              <strong data-i18n="processThreeTitle">Delivery</strong>
+              <p data-i18n="processThreeText">Final edit, sound rhythm, grade, captions and exports for every channel.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="repair">
+      <div class="section-inner compare-shell">
+        <div class="compare" id="compare">
+          <img src="repair-before.jpg" alt="Damaged original photo" loading="lazy" decoding="async">
+          <div class="after"><img src="repair-after.jpg" alt="Restored photo" loading="lazy" decoding="async"></div>
+          <span class="compare-badge after-label" data-i18n="repairAfter">Restored</span>
+          <span class="compare-badge before" data-i18n="repairBefore">Original</span>
+          <input type="range" min="8" max="92" value="52" aria-label="Compare restoration">
+        </div>
+        <div class="feature-copy">
+          <div class="section-kicker" data-i18n="repairKicker">Restoration</div>
+          <h2 data-i18n="repairTitle">Old images can carry a new campaign.</h2>
+          <p data-i18n="repairText">Photo repair is positioned as a premium emotional service: archive cleanup, color restoration, family material, artist history and brand heritage.</p>
+          <div class="hero-actions">
+            <button class="btn" type="button" data-open-video="Burdik.mp4" data-title="Restoration process" data-i18n="repairCta">See studio motion</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <img class="contact-bg" src="interview-inline.webp" alt="MAIN FRAME interview portrait" loading="lazy" decoding="async">
+      <div class="contact-panel">
+        <div class="section-kicker" data-i18n="contactKicker">Book MAIN FRAME</div>
+        <h2 data-i18n="contactTitle">Bring the impossible brief.</h2>
+        <p data-i18n="contactText">Send the track, product, archive, brand idea or campaign goal. MAIN FRAME will turn it into a tight visual direction and production plan.</p>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="https://t.me/burdik" target="_blank" rel="noopener">Telegram</a>
+          <a class="btn" href="tel:+380635095509">+38063 509 5 509</a>
+          <a class="btn" href="https://www.instagram.com/mainframeaivideo/" target="_blank" rel="noopener">Instagram</a>
+          <a class="btn" href="https://www.tiktok.com/@mainai.shop" target="_blank" rel="noopener">TikTok</a>
+          <a class="btn" href="https://www.youtube.com/@burdik2859" target="_blank" rel="noopener">YouTube</a>
+        </div>
+        <div class="footer-note">© 2026 MAIN FRAME · AI Video Production</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="video-modal" id="videoModal" aria-hidden="true">
+    <div class="modal-frame" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-bar">
+        <div>
+          <span class="section-kicker">MAIN FRAME</span>
+          <div class="modal-title" id="modalTitle">Showreel</div>
+        </div>
+        <button class="modal-close" type="button" aria-label="Close video">x</button>
+      </div>
+      <video class="modal-video" id="modalVideo" controls playsinline></video>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+
+    const archiveItems = [
+      { title: 'SONOLEPSYA', video: '3.mp4', url: 'https://www.youtube.com/watch?v=vEm8nlrdYLU' },
+      { title: 'CHIKILLA', video: '1.mp4', url: 'https://www.youtube.com/watch?v=Asc5hK8-djo' },
+      { title: 'MORKVA', video: '7.mp4', url: 'https://www.youtube.com/watch?v=XbJjOKKoqHU' },
+      { title: 'RENNY', video: '14.mp4', url: 'https://www.youtube.com/watch?v=fe0d4E8OXwA' },
+      { title: 'BOB BASSET', video: '22.mp4', url: 'https://www.youtube.com/watch?v=SDZ1ylx8mfQ' },
+      { title: 'POSPISHAYTE', video: '44.mp4', url: 'https://www.youtube.com/watch?v=-rt7Ri1uMJI' },
+      { title: 'ART', video: '66.mp4', url: 'https://www.youtube.com/watch?v=PmxHmn_dx7M' },
+      { title: 'MAI', video: '3.mp4', url: 'https://www.youtube.com/watch?v=aFo7PbxcbLY' },
+      { title: 'DEER', video: '1.mp4', url: 'https://www.youtube.com/watch?v=t95kbU7G5is' },
+      { title: 'FASHION', video: '7.mp4', url: 'https://www.youtube.com/watch?v=HqhiCYjXbnQ' }
+    ];
+
+    const copy = {
+      en: {
+        navWork: 'Work',
+        navServices: 'Services',
+        navProcess: 'Process',
+        navContact: 'Contact',
+        headerCta: 'Start project',
+        heroEyebrow: 'AI video production studio',
+        heroCopy: "Cinematic AI films, music videos, restorations and launch assets built by a director with 15 years in cinema.",
+        heroPlay: 'Play showreel',
+        heroWork: 'View selected work',
+        signalOne: 'years in cinema craft',
+        signalTwo: 'video, characters and worlds',
+        signalThree: 'campaign-ready deliverables',
+        signalFour: 'remote production from Ukraine',
+        workKicker: 'Selected reels',
+        workTitle: "AI films with a director's eye, not template motion.",
+        workLede: 'Every piece is treated like a short film: visual concept, rhythm, sound, grading, format delivery and social cutdowns.',
+        caseTypeMusic: 'Music film',
+        caseTypeWorld: 'World build',
+        caseTypeCharacter: 'Character',
+        caseTypeFashion: 'Fashion',
+        caseTypeProduct: 'Product world',
+        caseTypeCampaign: 'Campaign film',
+        caseTypeArt: 'Art film',
+        playCase: 'Play case',
+        servicesKicker: 'Production menu',
+        servicesTitle: 'A compact studio for brands that need impossible visuals fast.',
+        servicesLede: 'Use MAIN FRAME for the work that needs cinematic judgment, AI experimentation and a finished delivery package.',
+        serviceOneTitle: 'AI music videos',
+        serviceOneText: 'Concept, visual language, shot system, edit rhythm and final video for artists and labels.',
+        serviceTwoTitle: 'Brand launch films',
+        serviceTwoText: 'High-impact product worlds, campaign visuals and social assets for launches and events.',
+        serviceThreeTitle: 'Restoration and repair',
+        serviceThreeText: 'Photo and video restoration, color recovery, cleanup and emotionally faithful reconstruction.',
+        serviceFourTitle: 'AI asset systems',
+        serviceFourText: 'Reusable prompts, style frames, character routes and delivery packs for repeat content.',
+        directorKicker: 'Director-led AI',
+        directorTitle: 'The AI stack is only useful when the taste is already there.',
+        directorText: 'MAIN FRAME combines cinema background with fast AI iteration, so the result feels authored: controlled mood, readable story, strong frames and deliverables that hold up on large screens.',
+        directorProofOne: 'Creative direction before generation.',
+        directorProofTwo: 'Shot selection, edit, grade and delivery in one flow.',
+        directorProofThree: 'Built for reels, YouTube, TikTok, installations and pitch decks.',
+        archiveKicker: 'TVMF archive',
+        archiveTitle: 'A film-wall interface for the work behind the frame.',
+        archiveLede: 'The archive becomes a premium proof surface: one strong visual anchor, a curated list and direct paths into the videos.',
+        processKicker: 'How projects move',
+        processTitle: 'Clear creative stages, no vague AI lottery.',
+        processLede: 'The workflow is built to keep the work premium: fewer random outputs, better decisions, cleaner final files.',
+        processOneTitle: 'Direction',
+        processOneText: 'We lock the audience, mood, visual references, format list and first-frame promise.',
+        processTwoTitle: 'Frames',
+        processTwoText: 'We build style frames, characters and shot routes before cutting the film.',
+        processThreeTitle: 'Delivery',
+        processThreeText: 'Final edit, sound rhythm, grade, captions and exports for every channel.',
+        repairAfter: 'Restored',
+        repairBefore: 'Original',
+        repairKicker: 'Restoration',
+        repairTitle: 'Old images can carry a new campaign.',
+        repairText: 'Photo repair is positioned as a premium emotional service: archive cleanup, color restoration, family material, artist history and brand heritage.',
+        repairCta: 'See studio motion',
+        contactKicker: 'Book MAIN FRAME',
+        contactTitle: 'Bring the impossible brief.',
+        contactText: 'Send the track, product, archive, brand idea or campaign goal. MAIN FRAME will turn it into a tight visual direction and production plan.'
+      },
+      ua: {
+        navWork: 'Роботи',
+        navServices: 'Послуги',
+        navProcess: 'Процес',
+        navContact: 'Контакт',
+        headerCta: 'Почати проєкт',
+        heroEyebrow: 'Студія AI-відеопродакшену',
+        heroCopy: 'Кінематографічні AI-фільми, музичні відео, реставрація та запускові візуали від режисера з 15 роками у кіно.',
+        heroPlay: 'Дивитися шоуріл',
+        heroWork: 'Обрані роботи',
+        signalOne: 'років кіноремесла',
+        signalTwo: 'відео, персонажі та світи',
+        signalThree: 'матеріали для кампаній',
+        signalFour: 'віддалений продакшен з України',
+        workKicker: 'Обрані відео',
+        workTitle: 'AI-фільми з режисерським поглядом, не шаблонний рух.',
+        workLede: 'Кожна робота збирається як короткий фільм: концепт, ритм, звук, колір, формати та social cutdowns.',
+        caseTypeMusic: 'Музичний фільм',
+        caseTypeWorld: 'Побудова світу',
+        caseTypeCharacter: 'Персонаж',
+        caseTypeFashion: 'Fashion',
+        caseTypeProduct: 'Світ продукту',
+        caseTypeCampaign: 'Кампанійний фільм',
+        caseTypeArt: 'Арт-фільм',
+        playCase: 'Дивитися',
+        servicesKicker: 'Меню продакшену',
+        servicesTitle: 'Компактна студія для брендів, яким потрібні неможливі візуали швидко.',
+        servicesLede: 'MAIN FRAME бере задачі, де потрібні кінематографічний смак, AI-експерименти та готовий пакет файлів.',
+        serviceOneTitle: 'AI-музичні відео',
+        serviceOneText: 'Концепт, візуальна мова, система кадрів, ритм монтажу та фінальне відео для артистів і лейблів.',
+        serviceTwoTitle: 'Фільми для запусків',
+        serviceTwoText: 'Ефектні продуктові світи, campaign visuals та social assets для запусків і подій.',
+        serviceThreeTitle: 'Реставрація та repair',
+        serviceThreeText: 'Відновлення фото й відео, повернення кольору, cleanup та емоційно точна реконструкція.',
+        serviceFourTitle: 'AI asset-системи',
+        serviceFourText: 'Багаторазові промпти, style frames, маршрути персонажів та delivery packs для регулярного контенту.',
+        directorKicker: 'AI під режисурою',
+        directorTitle: 'AI-стек корисний тільки тоді, коли смак уже є.',
+        directorText: 'MAIN FRAME поєднує кіношний досвід зі швидкою AI-ітерацією, тому результат виглядає авторським: контрольований настрій, читабельна історія, сильні кадри та матеріали для великих екранів.',
+        directorProofOne: 'Креативний напрям до генерації.',
+        directorProofTwo: 'Вибір кадрів, монтаж, колір і доставка в одному потоці.',
+        directorProofThree: 'Для reels, YouTube, TikTok, інсталяцій і pitch decks.',
+        archiveKicker: 'Архів TVMF',
+        archiveTitle: 'Film-wall інтерфейс для роботи за кадром.',
+        archiveLede: 'Архів стає преміальною поверхнею довіри: сильний візуальний якір, кураторський список і прямий шлях у відео.',
+        processKicker: 'Як рухається проєкт',
+        processTitle: 'Чіткі креативні етапи, без AI-лотереї.',
+        processLede: 'Workflow тримає роботу преміальною: менше випадкових output, кращі рішення, чистіші фінальні файли.',
+        processOneTitle: 'Напрям',
+        processOneText: 'Фіксуємо аудиторію, настрій, референси, список форматів і обіцянку першого кадру.',
+        processTwoTitle: 'Кадри',
+        processTwoText: 'Будуємо style frames, персонажів і маршрути кадрів до монтажу фільму.',
+        processThreeTitle: 'Доставка',
+        processThreeText: 'Фінальний монтаж, ритм звуку, колір, captions та експорти для кожного каналу.',
+        repairAfter: 'Відновлено',
+        repairBefore: 'Оригінал',
+        repairKicker: 'Реставрація',
+        repairTitle: 'Старі зображення можуть нести нову кампанію.',
+        repairText: 'Photo repair подано як преміальну емоційну послугу: cleanup архіву, відновлення кольору, сімейні матеріали, історія артистів і спадщина бренду.',
+        repairCta: 'Дивитися studio motion',
+        contactKicker: 'Замовити MAIN FRAME',
+        contactTitle: 'Принесіть неможливий brief.',
+        contactText: 'Надішліть трек, продукт, архів, ідею бренду або ціль кампанії. MAIN FRAME перетворить це на точний візуальний напрям і план продакшену.'
+      }
+    };
+
+    const modal = document.getElementById('videoModal');
+    const modalVideo = document.getElementById('modalVideo');
+    const modalTitle = document.getElementById('modalTitle');
+    const closeModalButton = modal.querySelector('.modal-close');
+
+    function openVideo(src, title) {
+      modalTitle.textContent = title || 'Showreel';
+      modalVideo.src = src;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      modalVideo.play().catch(() => {});
+    }
+
+    function closeVideo() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      modalVideo.pause();
+      modalVideo.removeAttribute('src');
+      modalVideo.load();
+      document.body.classList.remove('modal-open');
+    }
+
+    document.querySelectorAll('[data-open-video]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        openVideo(trigger.dataset.openVideo, trigger.dataset.title || trigger.textContent.trim());
+      });
+    });
+
+    closeModalButton.addEventListener('click', closeVideo);
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) closeVideo();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && modal.classList.contains('open')) closeVideo();
+    });
+
+    const lazyVideos = Array.from(document.querySelectorAll('video[data-src]'));
+    function hydrateVideo(video) {
+      if (video.src || !video.dataset.src) return;
+      video.src = video.dataset.src;
+      video.load();
+    }
+
+    function playPreview(video) {
+      hydrateVideo(video);
+      video.play().catch(() => {});
+    }
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const video = entry.target;
+          playPreview(video);
+          observer.unobserve(video);
+        });
+      }, { rootMargin: '320px 0px', threshold: .05 });
+      lazyVideos.forEach((video) => observer.observe(video));
+    } else {
+      lazyVideos.forEach(playPreview);
+    }
+
+    document.querySelectorAll('.reel-card, .feature-media').forEach((card) => {
+      const video = card.querySelector('video[data-src]');
+      if (!video) return;
+      card.addEventListener('pointerenter', () => playPreview(video));
+    });
+
+    const archiveList = document.getElementById('archiveList');
+    archiveItems.forEach((item, index) => {
+      const link = document.createElement('a');
+      link.className = 'archive-row';
+      link.href = item.url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.setAttribute('aria-label', `Open ${item.title} on YouTube`);
+      link.innerHTML = `<span>${String(index + 1).padStart(2, '0')}</span><strong>${item.title}</strong>`;
+      archiveList.appendChild(link);
+    });
+
+    const compare = document.getElementById('compare');
+    const compareRange = compare.querySelector('input[type="range"]');
+    compareRange.addEventListener('input', () => {
+      compare.style.setProperty('--split', `${compareRange.value}%`);
+    });
+
+    function applyLanguage(lang) {
+      const dict = copy[lang] || copy.en;
+      document.documentElement.lang = lang === 'ua' ? 'uk' : 'en';
+      document.documentElement.dataset.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach((button) => {
+        button.classList.toggle('active', button.dataset.lang === lang);
+      });
+      document.querySelectorAll('[data-i18n]').forEach((node) => {
+        const value = dict[node.dataset.i18n];
+        if (value) node.textContent = value;
+      });
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((button) => {
+      button.addEventListener('click', () => applyLanguage(button.dataset.lang));
+    });
+  </script>
+</body>
+</html>
